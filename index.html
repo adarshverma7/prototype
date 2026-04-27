@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TravelCRM Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0d14;
+  --surface: #11151f;
+  --surface2: #181d2a;
+  --surface3: #1e2534;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --accent: #3b82f6;
+  --accent2: #6366f1;
+  --accent-glow: rgba(59,130,246,0.18);
+  --green: #10b981;
+  --green-bg: rgba(16,185,129,0.12);
+  --amber: #f59e0b;
+  --amber-bg: rgba(245,158,11,0.12);
+  --red: #ef4444;
+  --red-bg: rgba(239,68,68,0.12);
+  --text: #f0f4ff;
+  --text2: #8b95b0;
+  --text3: #556080;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.6);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  width: 240px;
+  min-width: 240px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 100;
+}
+
+.logo {
+  padding: 24px 20px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  width: 34px; height: 34px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.logo-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+
+.logo-name span {
+  color: var(--accent);
+}
+
+.nav {
+  padding: 16px 12px;
+  flex: 1;
+}
+
+.nav-section {
+  margin-bottom: 24px;
+}
+
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text3);
+  padding: 0 8px;
+  margin-bottom: 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 13.5px;
+  color: var(--text2);
+  transition: all 0.15s ease;
+  margin-bottom: 2px;
+  position: relative;
+}
+
+.nav-item:hover { background: var(--surface2); color: var(--text); }
+
+.nav-item.active {
+  background: var(--accent-glow);
+  color: #93c5fd;
+}
+
+.nav-item.active .nav-dot {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.nav-icon {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+  opacity: 0.85;
+}
+
+.nav-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--text3);
+  position: absolute;
+  right: 12px;
+  transition: all 0.15s;
+}
+
+.nav-badge {
+  background: var(--accent-glow);
+  color: var(--accent);
+  border-radius: 20px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  position: absolute;
+  right: 10px;
+}
+
+.sidebar-footer {
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.user-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #3b82f6);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-size: 12px;
+  color: white;
+  flex-shrink: 0;
+}
+
+.user-info { flex: 1; min-width: 0; }
+.user-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.user-role { font-size: 11px; color: var(--text3); }
+
+/* ─── MAIN ─── */
+.main {
+  margin-left: 240px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ─── TOPBAR ─── */
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.topbar-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.breadcrumb {
+  font-size: 11px;
+  color: var(--text3);
+  font-weight: 500;
+}
+
+.page-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ─── CONTENT ─── */
+.content {
+  padding: 28px;
+  flex: 1;
+}
+
+/* ─── STAT CARDS ─── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.stat-card:hover {
+  border-color: var(--border2);
+  transform: translateY(-2px);
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent-line, var(--accent));
+  opacity: 0.7;
+}
+
+.stat-card.green { --accent-line: var(--green); }
+.stat-card.amber { --accent-line: var(--amber); }
+.stat-card.red { --accent-line: var(--red); }
+
+.stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.stat-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-icon {
+  font-size: 18px;
+  opacity: 0.6;
+}
+
+.stat-value {
+  font-family: 'Syne', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -1px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.stat-sub {
+  font-size: 12px;
+  color: var(--text2);
+}
+
+.stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.chip-green { background: var(--green-bg); color: var(--green); }
+.chip-amber { background: var(--amber-bg); color: var(--amber); }
+.chip-red { background: var(--red-bg); color: var(--red); }
+
+/* ─── CARDS ─── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 20px;
+}
+
+.card-header {
+  padding: 18px 22px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.2px;
+}
+
+.card-subtitle {
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: 2px;
+}
+
+.card-body {
+  padding: 20px 22px;
+}
+
+/* ─── TABLE ─── */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  background: var(--surface);
+}
+
+td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  font-size: 13.5px;
+}
+
+tr:last-child td { border-bottom: none; }
+
+tr:hover td { background: var(--surface2); }
+
+.td-name { font-weight: 600; color: var(--text); }
+.td-sub { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+/* ─── BADGES ─── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-new { background: var(--red-bg); color: #f87171; }
+.badge-contacted { background: var(--amber-bg); color: #fbbf24; }
+.badge-booked { background: var(--green-bg); color: #34d399; }
+.badge-pending { background: var(--amber-bg); color: #fbbf24; }
+.badge-paid { background: var(--green-bg); color: #34d399; }
+
+.badge::before {
+  content: '';
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ─── BUTTONS ─── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s;
+  font-family: 'DM Sans', sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 0 20px rgba(59,130,246,0.25);
+}
+
+.btn-primary:hover {
+  background: #2563eb;
+  box-shadow: 0 0 28px rgba(59,130,246,0.4);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: var(--surface2);
+  color: var(--text2);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover {
+  background: var(--surface3);
+  color: var(--text);
+  border-color: var(--border2);
+}
+
+.btn-success {
+  background: var(--green);
+  color: white;
+  box-shadow: 0 0 16px rgba(16,185,129,0.2);
+}
+.btn-success:hover { background: #059669; }
+
+.btn-danger {
+  background: var(--red-bg);
+  color: var(--red);
+  border: 1px solid rgba(239,68,68,0.2);
+}
+.btn-danger:hover { background: rgba(239,68,68,0.2); }
+
+.btn-sm { padding: 5px 11px; font-size: 12px; border-radius: 6px; }
+.btn-icon { padding: 6px 8px; font-size: 15px; }
+
+/* ─── SEARCH ─── */
+.search-wrap {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.search-input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px 10px 38px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13.5px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.search-input::placeholder { color: var(--text3); }
+
+.search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.search-ico {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text3);
+  font-size: 15px;
+  pointer-events: none;
+}
+
+/* ─── FILTER TABS ─── */
+.filter-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 18px;
+}
+
+.filter-tab {
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  background: transparent;
+  color: var(--text3);
+  transition: all 0.15s;
+}
+
+.filter-tab:hover { background: var(--surface2); color: var(--text2); }
+.filter-tab.active { background: var(--accent-glow); color: #93c5fd; }
+
+/* ─── MODAL ─── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(5,8,14,0.8);
+  backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  width: 90%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  transform: scale(0.96) translateY(8px);
+  transition: transform 0.22s ease;
+}
+
+.modal-overlay.open .modal { transform: scale(1) translateY(0); }
+
+.modal-header {
+  padding: 22px 24px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.modal-close {
+  width: 30px; height: 30px;
+  border-radius: 6px;
+  background: var(--surface2);
+  border: none;
+  color: var(--text2);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+
+.modal-close:hover { background: var(--surface3); color: var(--text); }
+
+.modal-body { padding: 22px 24px; }
+.modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ─── FORM ─── */
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-group { margin-bottom: 14px; }
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.form-control {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13.5px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-control::placeholder { color: var(--text3); }
+
+.form-control:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.form-hint {
+  margin-top: 5px;
+  font-size: 11.5px;
+  color: var(--text3);
+}
+
+/* ─── NOTIFICATION ─── */
+.toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow-lg);
+  font-size: 13.5px;
+  font-weight: 500;
+  min-width: 280px;
+  animation: slideIn 0.25s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.toast-icon { font-size: 16px; }
+
+/* ─── EMPTY STATE ─── */
+.empty {
+  text-align: center;
+  padding: 56px 24px;
+}
+
+.empty-icon { font-size: 40px; margin-bottom: 12px; opacity: 0.4; }
+.empty-title { font-size: 16px; font-weight: 600; color: var(--text2); margin-bottom: 6px; }
+.empty-sub { font-size: 13px; color: var(--text3); }
+
+/* ─── TRIP DETAIL ─── */
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.detail-item {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.detail-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text3);
+  margin-bottom: 5px;
+}
+
+.detail-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.itinerary-item {
+  display: flex;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+}
+
+.itinerary-item:last-child { border-bottom: none; }
+
+.itinerary-day {
+  background: var(--accent-glow);
+  color: #93c5fd;
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.itinerary-text { color: var(--text2); font-size: 13.5px; }
+
+/* ─── DASHBOARD QUICK LIST ─── */
+.quick-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.timeline-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.pipeline-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.pipeline-row:last-child { border-bottom: none; }
+
+.pipeline-bar-wrap {
+  flex: 1;
+  height: 5px;
+  background: var(--surface2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.pipeline-bar {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.8s ease;
+}
+
+/* ─── ACTION ROW ─── */
+.actions-wrap {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 3px; }
+
+/* ─── UTILITY ─── */
+.flex { display: flex; }
+.items-center { align-items: center; }
+.gap-8 { gap: 8px; }
+.gap-12 { gap: 12px; }
+.ml-auto { margin-left: auto; }
+.text-green { color: var(--green); }
+.text-amber { color: var(--amber); }
+.text-accent { color: var(--accent); }
+.mt-6 { margin-top: 6px; }
+.fw-600 { font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">✈</div>
+    <div class="logo-name">Travel<span>CRM</span></div>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-section">
+      <div class="nav-section-label">Main</div>
+      <div class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">
+        <span class="nav-icon">⬡</span> Dashboard
+        <span class="nav-dot"></span>
+      </div>
+      <div class="nav-item" data-page="leads" onclick="navigate('leads')">
+        <span class="nav-icon">👥</span> Leads
+        <span class="nav-badge" id="leadsBadge">0</span>
+      </div>
+      <div class="nav-item" data-page="trips" onclick="navigate('trips')">
+        <span class="nav-icon">🧳</span> Trips
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Insights</div>
+      <div class="nav-item" data-page="analytics" onclick="navigate('analytics')">
+        <span class="nav-icon">📈</span> Analytics
+      </div>
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-block">
+      <div class="avatar">YO</div>
+      <div class="user-info">
+        <div class="user-name">Your Agency</div>
+        <div class="user-role">Admin · Free Plan</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- Main -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="breadcrumb" id="breadcrumb">Overview</div>
+      <div class="page-title" id="pageTitle">Dashboard</div>
+    </div>
+    <div class="topbar-right" id="topbarRight">
+      <!-- injected per page -->
+    </div>
+  </div>
+  <div class="content" id="content">
+    <!-- rendered here -->
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle"></div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+
+<!-- Toasts -->
+<div class="toast-container" id="toasts"></div>
+
+<script>
+// ══════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════
+const ITINERARIES = {
+  Goa: ['Arrival & beach check-in at Calangute', 'North Goa — Anjuna flea market & Vagator', 'Water sports & dolphin cruise', 'South Goa — Colva & Cabo da Rama fort', 'Sunset dinner & departure prep'],
+  Manali: ['Arrival & Manali town walk', 'Solang Valley — zip-lining & snow activities', 'Rohtang Pass (seasonal) & Beas River', 'Hadimba Devi temple & Vashisht hot springs', 'White-water rafting & local market shopping'],
+  Dubai: ['Arrival & Burj Khalifa top deck visit', 'Old Dubai — Gold Souk & Spice Souk & dhow cruise', 'Desert Safari with BBQ dinner under stars', 'Dubai Marina & Jumeirah Beachfront', 'Dubai Mall, aquarium & departure'],
+  Kerala: ['Arrival & Fort Kochi heritage walk', 'Houseboat check-in at Alleppey backwaters', 'Munnar tea plantation & Mattupetty Dam', 'Periyar Wildlife Sanctuary boat safari', 'Kovalam beach & Ayurveda farewell session'],
+  Thailand: ['Arrival & Bangkok orientation tour', 'Grand Palace & Wat Phra Kaew, Chinatown', 'Day trip to Ayutthaya ancient temples', 'Chiang Mai hill tribes & elephant sanctuary', 'Phi Phi Islands snorkeling & departure'],
+};
+
+const BUDGET_RANGE = {
+  Goa: 52000, Manali: 68000, Dubai: 145000, Kerala: 62000, Thailand: 118000,
+};
+
+function seed() {
+  return [
+    { id:1, name:'Rahul Sharma', email:'rahul.sharma@gmail.com', phone:'+91 98765 43210', destination:'Goa', budget:52000, status:'new', notes:'Interested in a beach weekend, family of 3.', createdAt:'2025-03-10', tripId:null },
+    { id:2, name:'Priya Patel', email:'priya.patel@outlook.com', phone:'+91 87654 32109', destination:'Manali', budget:72000, status:'contacted', notes:'Adventure trip with college friends. Flexible dates.', createdAt:'2025-03-18', tripId:null },
+    { id:3, name:'Amit Joshi', email:'amit.j@company.com', phone:'+91 99887 76654', destination:'Dubai', budget:160000, status:'booked', notes:'Anniversary trip. Prefers 5-star stays.', createdAt:'2025-02-28', tripId:101 },
+    { id:4, name:'Sneha Reddy', email:'sneha.reddy@gmail.com', phone:'+91 78901 23456', destination:'Kerala', budget:64000, status:'new', notes:'Wants backwater houseboat + ayurveda.', createdAt:'2025-03-22', tripId:null },
+    { id:5, name:'Vikram Singh', email:'vikram.s@mail.com', phone:'+91 91234 56789', destination:'Thailand', budget:125000, status:'contacted', notes:'Couple trip, interested in island hopping.', createdAt:'2025-04-01', tripId:null },
+  ];
+}
+
+function seedTrips() {
+  return [
+    {
+      id:101, customerName:'Amit Joshi', customerEmail:'amit.j@company.com',
+      destination:'Dubai', days:5,
+      startDate:'2025-05-10', endDate:'2025-05-14',
+      budget:160000, paymentAmount:144000,
+      itinerary: ITINERARIES.Dubai.slice(0,5).map((a,i)=>`Day ${i+1}: ${a}`),
+      paymentStatus:'pending', createdAt:'2025-04-02'
+    }
+  ];
+}
+
+let leads = JSON.parse(localStorage.getItem('tcrm_leads') || 'null') || seed();
+let trips = JSON.parse(localStorage.getItem('tcrm_trips') || 'null') || seedTrips();
+let nextLeadId = Math.max(...leads.map(l=>l.id), 0) + 1;
+let nextTripId = Math.max(...trips.map(t=>t.id), 100) + 1;
+
+function save() {
+  localStorage.setItem('tcrm_leads', JSON.stringify(leads));
+  localStorage.setItem('tcrm_trips', JSON.stringify(trips));
+}
+
+// ══════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════
+let page = 'dashboard';
+let detailTripId = null;
+let filterStatus = 'all';
+let search = '';
+
+// ══════════════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════════════
+function fmt(n) {
+  return new Intl.NumberFormat('en-IN', { style:'currency', currency:'INR', minimumFractionDigits:0 }).format(n);
+}
+
+function fmtDate(s) {
+  if (!s) return '—';
+  return new Date(s).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' });
+}
+
+function today() {
+  return new Date().toISOString().split('T')[0];
+}
+
+// ══════════════════════════════════════════════
+// TOASTS
+// ══════════════════════════════════════════════
+function toast(msg, type='success') {
+  const icons = { success:'✓', error:'✕', info:'ℹ' };
+  const colors = { success: 'var(--green)', error: 'var(--red)', info: 'var(--accent)' };
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = `<span class="toast-icon" style="color:${colors[type]}">${icons[type]}</span><span>${msg}</span>`;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+
+// ══════════════════════════════════════════════
+// NAVIGATE
+// ══════════════════════════════════════════════
+function navigate(p, tripId=null) {
+  page = p;
+  detailTripId = tripId;
+  filterStatus = 'all';
+  search = '';
+  render();
+}
+
+function render() {
+  updateSidebar();
+  updateLeadsBadge();
+  if (page === 'dashboard') renderDashboard();
+  else if (page === 'leads') renderLeads();
+  else if (page === 'trips') detailTripId ? renderTripDetail(detailTripId) : renderTrips();
+  else if (page === 'analytics') renderAnalytics();
+}
+
+function updateSidebar() {
+  document.querySelectorAll('.nav-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.page === page);
+  });
+  const titles = { dashboard:'Dashboard', leads:'Lead Management', trips: detailTripId ? 'Trip Detail' : 'Trips', analytics:'Analytics' };
+  const breadcrumbs = { dashboard:'Home', leads:'Home / Leads', trips:'Home / Trips', analytics:'Home / Analytics' };
+  document.getElementById('pageTitle').textContent = titles[page] || page;
+  document.getElementById('breadcrumb').textContent = breadcrumbs[page] || '';
+}
+
+function updateLeadsBadge() {
+  const newLeads = leads.filter(l => l.status === 'new').length;
+  const b = document.getElementById('leadsBadge');
+  b.textContent = newLeads;
+  b.style.display = newLeads > 0 ? 'inline-flex' : 'none';
+}
+
+// ══════════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════════
+function renderDashboard() {
+  document.getElementById('topbarRight').innerHTML = `
+    <button class="btn btn-ghost btn-sm" onclick="navigate('leads')">View Leads</button>
+    <button class="btn btn-primary btn-sm" onclick="openAddLead()">+ Add Lead</button>
+  `;
+
+  const total = leads.length;
+  const booked = leads.filter(l=>l.status==='booked').length;
+  const contacted = leads.filter(l=>l.status==='contacted').length;
+  const newLeads = leads.filter(l=>l.status==='new').length;
+  const totalRevenue = trips.reduce((s,t)=>s+t.paymentAmount,0);
+  const paidRevenue = trips.filter(t=>t.paymentStatus==='paid').reduce((s,t)=>s+t.paymentAmount,0);
+  const convRate = total > 0 ? ((booked/total)*100).toFixed(0) : 0;
+
+  const recentLeads = [...leads].reverse().slice(0,5);
+  const destCounts = {};
+  leads.forEach(l => { destCounts[l.destination] = (destCounts[l.destination]||0)+1; });
+  const sortedDests = Object.entries(destCounts).sort((a,b)=>b[1]-a[1]);
+  const maxCount = sortedDests[0]?.[1] || 1;
+
+  document.getElementById('content').innerHTML = `
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-top"><div class="stat-label">Total Leads</div><span class="stat-icon">👥</span></div>
+        <div class="stat-value">${total}</div>
+        <div class="stat-sub"><span class="stat-chip chip-green">+${newLeads} new</span></div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-top"><div class="stat-label">Trips Booked</div><span class="stat-icon">🧳</span></div>
+        <div class="stat-value">${booked}</div>
+        <div class="stat-sub"><span class="stat-chip chip-green">${convRate}% conversion</span></div>
+      </div>
+      <div class="stat-card amber">
+        <div class="stat-top"><div class="stat-label">Pending Follow-ups</div><span class="stat-icon">📋</span></div>
+        <div class="stat-value">${newLeads + contacted}</div>
+        <div class="stat-sub">${contacted} contacted · ${newLeads} new</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top"><div class="stat-label">Revenue</div><span class="stat-icon">₹</span></div>
+        <div class="stat-value" style="font-size:22px;">${fmt(totalRevenue)}</div>
+        <div class="stat-sub"><span class="stat-chip chip-green">${fmt(paidRevenue)} received</span></div>
+      </div>
+    </div>
+
+    <div class="quick-row">
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Recent Leads</div>
+            <div class="card-subtitle">Latest activity</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="navigate('leads')">View all →</button>
+        </div>
+        <div class="card-body" style="padding:0;">
+          <table>
+            <thead><tr><th>Lead</th><th>Destination</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              ${recentLeads.map(l=>`
+                <tr>
+                  <td>
+                    <div class="td-name">${l.name}</div>
+                    <div class="td-sub">${fmtDate(l.createdAt)}</div>
+                  </td>
+                  <td>${l.destination}</td>
+                  <td><span class="badge badge-${l.status}">${l.status.charAt(0).toUpperCase()+l.status.slice(1)}</span></td>
+                  <td>
+                    ${l.status!=='booked'
+                      ? `<button class="btn btn-sm btn-success" onclick="openConvertLead(${l.id})">Convert</button>`
+                      : `<button class="btn btn-sm btn-ghost" onclick="navigate('trips',${l.tripId})">View</button>`
+                    }
+                  </td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Lead Pipeline</div>
+            <div class="card-subtitle">By destination</div>
+          </div>
+        </div>
+        <div class="card-body">
+          ${sortedDests.map(([dest,count])=>`
+            <div class="pipeline-row">
+              <div style="width:80px; font-size:13px; font-weight:600; color:var(--text2);">${dest}</div>
+              <div class="pipeline-bar-wrap">
+                <div class="pipeline-bar" style="width:${(count/maxCount)*100}%; background: var(--accent);"></div>
+              </div>
+              <div style="width:24px; text-align:right; font-size:13px; font-weight:700; color:var(--text);">${count}</div>
+            </div>`).join('')}
+          <div style="margin-top:18px; padding-top:16px; border-top:1px solid var(--border);">
+            <div style="font-size:12px; color:var(--text3); margin-bottom:10px; text-transform:uppercase; letter-spacing:0.4px; font-weight:600;">Lead Status Breakdown</div>
+            <div style="display:flex; gap:16px;">
+              <div>
+                <div style="font-size:11px; color:var(--text3);">New</div>
+                <div style="font-size:18px; font-weight:700; color:#f87171;">${newLeads}</div>
+              </div>
+              <div>
+                <div style="font-size:11px; color:var(--text3);">Contacted</div>
+                <div style="font-size:18px; font-weight:700; color:#fbbf24;">${contacted}</div>
+              </div>
+              <div>
+                <div style="font-size:11px; color:var(--text3);">Booked</div>
+                <div style="font-size:18px; font-weight:700; color:#34d399;">${booked}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ══════════════════════════════════════════════
+// LEADS
+// ══════════════════════════════════════════════
+function renderLeads() {
+  document.getElementById('topbarRight').innerHTML = `
+    <button class="btn btn-ghost btn-sm" onclick="exportLeads()">⬇ Export CSV</button>
+    <button class="btn btn-primary" onclick="openAddLead()">+ Add Lead</button>
+  `;
+
+  const statuses = ['all','new','contacted','booked'];
+  const counts = {};
+  statuses.slice(1).forEach(s => counts[s] = leads.filter(l=>l.status===s).length);
+
+  let filtered = leads.filter(l => {
+    const matchStatus = filterStatus==='all' || l.status===filterStatus;
+    const q = search.toLowerCase();
+    const matchSearch = !q || l.name.toLowerCase().includes(q) || l.destination.toLowerCase().includes(q) || l.email.toLowerCase().includes(q);
+    return matchStatus && matchSearch;
+  });
+
+  document.getElementById('content').innerHTML = `
+    <div class="flex gap-8" style="margin-bottom:16px;">
+      ${statuses.map(s=>`
+        <button class="filter-tab ${filterStatus===s?'active':''}" onclick="setFilter('${s}')">
+          ${s==='all'?`All (${leads.length})`:`${s.charAt(0).toUpperCase()+s.slice(1)} (${counts[s]||0})`}
+        </button>`).join('')}
+    </div>
+
+    <div class="search-wrap">
+      <span class="search-ico">🔍</span>
+      <input class="search-input" placeholder="Search by name, email, destination…" oninput="setSearch(this.value)" value="${search}">
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Lead</th><th>Destination</th><th>Status</th><th>Budget</th><th>Created</th><th>Actions</th></tr></thead>
+          <tbody>
+            ${filtered.length===0 ? `<tr><td colspan="6"><div class="empty"><div class="empty-icon">👥</div><div class="empty-title">No leads found</div><div class="empty-sub">${search ? 'Adjust your search.' : 'Add your first lead to get started.'}</div></div></td></tr>`
+            : filtered.map(l=>`
+              <tr>
+                <td>
+                  <div class="td-name">${l.name}</div>
+                  <div class="td-sub">${l.email}</div>
+                </td>
+                <td>${l.destination}</td>
+                <td><span class="badge badge-${l.status}">${l.status.charAt(0).toUpperCase()+l.status.slice(1)}</span></td>
+                <td>${fmt(l.budget)}</td>
+                <td>${fmtDate(l.createdAt)}</td>
+                <td>
+                  <div class="actions-wrap">
+                    ${l.status!=='booked'
+                      ? `<button class="btn btn-sm btn-success" onclick="openConvertLead(${l.id})">Convert →</button>`
+                      : `<button class="btn btn-sm btn-ghost" onclick="navigate('trips',${l.tripId})">View Trip</button>`
+                    }
+                    <button class="btn btn-sm btn-ghost btn-icon" onclick="openEditLead(${l.id})" title="Edit">✎</button>
+                    <button class="btn btn-sm btn-danger btn-icon" onclick="deleteLead(${l.id})" title="Delete">🗑</button>
+                  </div>
+                </td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function setFilter(s) { filterStatus = s; renderLeads(); }
+function setSearch(v) { search = v; renderLeads(); }
+
+// ══════════════════════════════════════════════
+// TRIPS
+// ══════════════════════════════════════════════
+function renderTrips() {
+  document.getElementById('topbarRight').innerHTML = ``;
+
+  let filtered = trips.filter(t => {
+    const q = search.toLowerCase();
+    return !q || t.customerName.toLowerCase().includes(q) || t.destination.toLowerCase().includes(q);
+  });
+
+  document.getElementById('content').innerHTML = `
+    <div class="search-wrap">
+      <span class="search-ico">🔍</span>
+      <input class="search-input" placeholder="Search by customer name or destination…" oninput="setSearchTrips(this.value)" value="${search}">
+    </div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Customer</th><th>Destination</th><th>Dates</th><th>Duration</th><th>Amount</th><th>Payment</th><th></th></tr></thead>
+          <tbody>
+            ${filtered.length===0
+              ? `<tr><td colspan="7"><div class="empty"><div class="empty-icon">🧳</div><div class="empty-title">No trips yet</div><div class="empty-sub">Convert a lead to create your first trip.</div></div></td></tr>`
+              : filtered.map(t=>`
+                <tr>
+                  <td>
+                    <div class="td-name">${t.customerName}</div>
+                    <div class="td-sub">${t.customerEmail}</div>
+                  </td>
+                  <td>${t.destination}</td>
+                  <td style="font-size:12.5px; color:var(--text2);">${fmtDate(t.startDate)} → ${fmtDate(t.endDate)}</td>
+                  <td>${t.days} days</td>
+                  <td>${fmt(t.paymentAmount)}</td>
+                  <td><span class="badge badge-${t.paymentStatus}">${t.paymentStatus.charAt(0).toUpperCase()+t.paymentStatus.slice(1)}</span></td>
+                  <td>
+                    <div class="actions-wrap">
+                      <button class="btn btn-sm btn-ghost" onclick="navigate('trips',${t.id})">Details →</button>
+                      ${t.paymentStatus==='pending'
+                        ? `<button class="btn btn-sm btn-success" onclick="markPaid(${t.id})">Mark Paid</button>`
+                        : ''}
+                    </div>
+                  </td>
+                </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function setSearchTrips(v) { search = v; renderTrips(); }
+
+function renderTripDetail(id) {
+  const t = trips.find(x=>x.id===id);
+  if (!t) { navigate('trips'); return; }
+
+  document.getElementById('topbarRight').innerHTML = `
+    <button class="btn btn-ghost btn-sm" onclick="navigate('trips')">← Back to Trips</button>
+    ${t.paymentStatus==='pending'
+      ? `<button class="btn btn-success btn-sm" onclick="markPaid(${t.id})">Mark as Paid</button>`
+      : '<span class="badge badge-paid">Fully Paid ✓</span>'}
+  `;
+
+  document.getElementById('content').innerHTML = `
+    <div class="detail-grid">
+      <div class="detail-item"><div class="detail-label">Customer</div><div class="detail-value">${t.customerName}</div></div>
+      <div class="detail-item"><div class="detail-label">Destination</div><div class="detail-value">${t.destination}</div></div>
+      <div class="detail-item"><div class="detail-label">Duration</div><div class="detail-value">${t.days} days</div></div>
+      <div class="detail-item"><div class="detail-label">Start Date</div><div class="detail-value">${fmtDate(t.startDate)}</div></div>
+      <div class="detail-item"><div class="detail-label">End Date</div><div class="detail-value">${fmtDate(t.endDate)}</div></div>
+      <div class="detail-item"><div class="detail-label">Total Budget</div><div class="detail-value">${fmt(t.budget)}</div></div>
+      <div class="detail-item"><div class="detail-label">Amount Charged</div><div class="detail-value">${fmt(t.paymentAmount)}</div></div>
+      <div class="detail-item"><div class="detail-label">Payment Status</div><div class="detail-value"><span class="badge badge-${t.paymentStatus}">${t.paymentStatus.charAt(0).toUpperCase()+t.paymentStatus.slice(1)}</span></div></div>
+      <div class="detail-item"><div class="detail-label">Email</div><div class="detail-value" style="font-size:13px;">${t.customerEmail}</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">📅 Full Itinerary</div>
+          <div class="card-subtitle">${t.destination} · ${t.days} days</div>
+        </div>
+      </div>
+      <div class="card-body">
+        ${t.itinerary.map((item,i)=>`
+          <div class="itinerary-item">
+            <div class="itinerary-day">Day ${i+1}</div>
+            <div class="itinerary-text">${item.replace(/^Day \d+: ?/,'')}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// ══════════════════════════════════════════════
+// ANALYTICS
+// ══════════════════════════════════════════════
+function renderAnalytics() {
+  document.getElementById('topbarRight').innerHTML = '';
+
+  const total = leads.length;
+  const booked = leads.filter(l=>l.status==='booked').length;
+  const convRate = total > 0 ? ((booked/total)*100).toFixed(1) : 0;
+  const totalRev = trips.reduce((s,t)=>s+t.paymentAmount,0);
+  const paidRev = trips.filter(t=>t.paymentStatus==='paid').reduce((s,t)=>s+t.paymentAmount,0);
+  const pendingRev = totalRev - paidRev;
+  const avgBudget = leads.length > 0 ? Math.round(leads.reduce((s,l)=>s+l.budget,0)/leads.length) : 0;
+
+  const destCounts = {};
+  leads.forEach(l => destCounts[l.destination] = (destCounts[l.destination]||0)+1);
+  const sortedDests = Object.entries(destCounts).sort((a,b)=>b[1]-a[1]);
+  const maxDest = sortedDests[0]?.[1] || 1;
+
+  document.getElementById('content').innerHTML = `
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-top"><div class="stat-label">Conversion Rate</div><span class="stat-icon">📊</span></div>
+        <div class="stat-value">${convRate}%</div>
+        <div class="stat-sub">${booked} of ${total} leads converted</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-top"><div class="stat-label">Revenue Collected</div><span class="stat-icon">✅</span></div>
+        <div class="stat-value" style="font-size:22px;">${fmt(paidRev)}</div>
+        <div class="stat-sub"><span class="stat-chip chip-green">Paid & confirmed</span></div>
+      </div>
+      <div class="stat-card amber">
+        <div class="stat-top"><div class="stat-label">Pending Revenue</div><span class="stat-icon">⏳</span></div>
+        <div class="stat-value" style="font-size:22px;">${fmt(pendingRev)}</div>
+        <div class="stat-sub"><span class="stat-chip chip-amber">Awaiting payment</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top"><div class="stat-label">Avg. Lead Budget</div><span class="stat-icon">💰</span></div>
+        <div class="stat-value" style="font-size:22px;">${fmt(avgBudget)}</div>
+        <div class="stat-sub">across all leads</div>
+      </div>
+    </div>
+
+    <div class="quick-row">
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-header"><div class="card-title">Leads by Destination</div></div>
+        <div class="card-body">
+          ${sortedDests.map(([dest,count])=>`
+            <div class="pipeline-row">
+              <div style="width:80px; font-size:13px; font-weight:600; color:var(--text2);">${dest}</div>
+              <div class="pipeline-bar-wrap">
+                <div class="pipeline-bar" style="width:${(count/maxDest)*100}%; background:linear-gradient(90deg, var(--accent), var(--accent2));"></div>
+              </div>
+              <div style="width:24px; text-align:right; font-size:13px; font-weight:700; color:var(--text);">${count}</div>
+            </div>`).join('')}
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-header"><div class="card-title">Revenue Breakdown</div></div>
+        <div class="card-body">
+          <div style="margin-bottom:20px;">
+            <div class="pipeline-row">
+              <div style="font-size:13px; font-weight:600; color:var(--green); width:120px;">Paid</div>
+              <div class="pipeline-bar-wrap">
+                <div class="pipeline-bar" style="width:${totalRev>0?(paidRev/totalRev*100):0}%; background:var(--green);"></div>
+              </div>
+              <div style="width:80px; text-align:right; font-size:12px; font-weight:700; color:var(--text);">${fmt(paidRev)}</div>
+            </div>
+            <div class="pipeline-row">
+              <div style="font-size:13px; font-weight:600; color:var(--amber); width:120px;">Pending</div>
+              <div class="pipeline-bar-wrap">
+                <div class="pipeline-bar" style="width:${totalRev>0?(pendingRev/totalRev*100):0}%; background:var(--amber);"></div>
+              </div>
+              <div style="width:80px; text-align:right; font-size:12px; font-weight:700; color:var(--text);">${fmt(pendingRev)}</div>
+            </div>
+          </div>
+
+          <div style="padding:14px; background:var(--surface2); border-radius:10px; text-align:center;">
+            <div style="font-size:11px; color:var(--text3); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px;">Total Pipeline Value</div>
+            <div style="font-family:'Syne',sans-serif; font-size:26px; font-weight:800; color:var(--text);">${fmt(totalRev)}</div>
+          </div>
+
+          <div style="margin-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div style="background:var(--surface2); border-radius:10px; padding:12px; text-align:center;">
+              <div style="font-size:11px; color:var(--text3);">Total Trips</div>
+              <div style="font-size:22px; font-weight:800; color:var(--text); font-family:'Syne',sans-serif;">${trips.length}</div>
+            </div>
+            <div style="background:var(--surface2); border-radius:10px; padding:12px; text-align:center;">
+              <div style="font-size:11px; color:var(--text3);">Avg Trip Value</div>
+              <div style="font-size:18px; font-weight:800; color:var(--text); font-family:'Syne',sans-serif;">${trips.length>0?fmt(Math.round(totalRev/trips.length)):'—'}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ══════════════════════════════════════════════
+// MODAL
+// ══════════════════════════════════════════════
+function openModal(title, body, footer) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = body;
+  document.getElementById('modalFooter').innerHTML = footer;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+// ══════════════════════════════════════════════
+// ADD LEAD
+// ══════════════════════════════════════════════
+function openAddLead() {
+  openModal('Add New Lead', `
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Full Name *</label>
+        <input class="form-control" id="fName" placeholder="e.g. Rahul Sharma" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email *</label>
+        <input class="form-control" id="fEmail" type="email" placeholder="rahul@example.com" required>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Phone</label>
+        <input class="form-control" id="fPhone" placeholder="+91 9876543210">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Destination *</label>
+        <select class="form-control" id="fDest" onchange="autoFillBudget()" required>
+          <option value="">Select destination</option>
+          ${Object.keys(ITINERARIES).map(d=>`<option value="${d}">${d}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Budget (₹)</label>
+        <input class="form-control" id="fBudget" type="number" placeholder="Auto-filled on destination select">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Status</label>
+        <select class="form-control" id="fStatus">
+          <option value="new">New</option>
+          <option value="contacted">Contacted</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notes</label>
+      <textarea class="form-control" id="fNotes" rows="2" placeholder="Any special requirements or preferences…"></textarea>
+    </div>
+  `, `
+    <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+    <button class="btn btn-primary" onclick="submitAddLead()">Add Lead</button>
+  `);
+}
+
+function autoFillBudget() {
+  const dest = document.getElementById('fDest').value;
+  const b = document.getElementById('fBudget');
+  if (dest && !b.value) b.value = BUDGET_RANGE[dest] || '';
+}
+
+function submitAddLead() {
+  const name = document.getElementById('fName').value.trim();
+  const email = document.getElementById('fEmail').value.trim();
+  const dest = document.getElementById('fDest').value;
+  if (!name || !email || !dest) { toast('Please fill all required fields.', 'error'); return; }
+
+  const lead = {
+    id: nextLeadId++,
+    name, email,
+    phone: document.getElementById('fPhone').value.trim(),
+    destination: dest,
+    budget: parseInt(document.getElementById('fBudget').value) || BUDGET_RANGE[dest] || 50000,
+    status: document.getElementById('fStatus').value,
+    notes: document.getElementById('fNotes').value.trim(),
+    createdAt: today(),
+    tripId: null,
+  };
+
+  leads.push(lead);
+  save();
+  closeModal();
+  toast(`Lead "${name}" added successfully.`);
+  navigate('leads');
+}
+
+// ══════════════════════════════════════════════
+// EDIT LEAD
+// ══════════════════════════════════════════════
+function openEditLead(id) {
+  const l = leads.find(x=>x.id===id);
+  if (!l) return;
+
+  openModal('Edit Lead', `
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Full Name *</label>
+        <input class="form-control" id="eName" value="${l.name}" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email *</label>
+        <input class="form-control" id="eEmail" type="email" value="${l.email}" required>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Phone</label>
+        <input class="form-control" id="ePhone" value="${l.phone||''}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Destination</label>
+        <input class="form-control" id="eDest" value="${l.destination}">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Budget (₹)</label>
+        <input class="form-control" id="eBudget" type="number" value="${l.budget}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Status</label>
+        <select class="form-control" id="eStatus">
+          <option value="new" ${l.status==='new'?'selected':''}>New</option>
+          <option value="contacted" ${l.status==='contacted'?'selected':''}>Contacted</option>
+          <option value="booked" ${l.status==='booked'?'selected':''}>Booked</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notes</label>
+      <textarea class="form-control" id="eNotes" rows="2">${l.notes||''}</textarea>
+    </div>
+  `, `
+    <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+    <button class="btn btn-primary" onclick="submitEditLead(${id})">Save Changes</button>
+  `);
+}
+
+function submitEditLead(id) {
+  const idx = leads.findIndex(x=>x.id===id);
+  if (idx<0) return;
+  leads[idx] = {
+    ...leads[idx],
+    name: document.getElementById('eName').value.trim(),
+    email: document.getElementById('eEmail').value.trim(),
+    phone: document.getElementById('ePhone').value.trim(),
+    destination: document.getElementById('eDest').value.trim(),
+    budget: parseInt(document.getElementById('eBudget').value)||0,
+    status: document.getElementById('eStatus').value,
+    notes: document.getElementById('eNotes').value.trim(),
+  };
+  save();
+  closeModal();
+  toast('Lead updated.');
+  renderLeads();
+}
+
+function deleteLead(id) {
+  const l = leads.find(x=>x.id===id);
+  if (!l) return;
+  openModal('Delete Lead', `
+    <p style="color:var(--text2); font-size:14px; line-height:1.6;">
+      Are you sure you want to delete <strong style="color:var(--text)">${l.name}</strong>?<br>
+      This action cannot be undone.
+    </p>
+  `, `
+    <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+    <button class="btn btn-danger" onclick="confirmDelete(${id})">Delete Lead</button>
+  `);
+}
+
+function confirmDelete(id) {
+  leads = leads.filter(x=>x.id!==id);
+  save();
+  closeModal();
+  toast('Lead deleted.', 'info');
+  renderLeads();
+}
+
+// ══════════════════════════════════════════════
+// CONVERT LEAD → TRIP
+// ══════════════════════════════════════════════
+function openConvertLead(id) {
+  const l = leads.find(x=>x.id===id);
+  if (!l) return;
+
+  const suggested = BUDGET_RANGE[l.destination] || l.budget;
+  const daysDefault = l.destination==='Dubai' ? 5 : 5;
+
+  openModal('Convert Lead to Trip', `
+    <div style="background:var(--surface2); border-radius:10px; padding:12px 14px; margin-bottom:18px; font-size:13px; color:var(--text2);">
+      Creating a trip for <strong style="color:var(--text)">${l.name}</strong> → <strong style="color:var(--accent)">${l.destination}</strong>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Start Date *</label>
+        <input class="form-control" id="cStart" type="date" min="${today()}" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Number of Days *</label>
+        <input class="form-control" id="cDays" type="number" value="${daysDefault}" min="1" max="30" required>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Budget (₹) *</label>
+        <input class="form-control" id="cBudget" type="number" value="${l.budget || suggested}" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Destination</label>
+        <input class="form-control" id="cDest" value="${l.destination}">
+      </div>
+    </div>
+    <div style="background:var(--accent-glow); border:1px solid rgba(59,130,246,0.2); border-radius:8px; padding:10px 13px; font-size:12.5px; color:#93c5fd;">
+      💡 Payment will be set to 90% of budget. Itinerary auto-generated for ${l.destination}.
+    </div>
+  `, `
+    <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+    <button class="btn btn-success" onclick="submitConvert(${id})">Create Trip & Book</button>
+  `);
+}
+
+function submitConvert(id) {
+  const l = leads.find(x=>x.id===id);
+  if (!l) return;
+
+  const start = document.getElementById('cStart').value;
+  const days = parseInt(document.getElementById('cDays').value)||5;
+  const budget = parseInt(document.getElementById('cBudget').value)||0;
+  const dest = document.getElementById('cDest').value.trim();
+
+  if (!start || !dest) { toast('Please fill all required fields.', 'error'); return; }
+
+  const endDate = new Date(start);
+  endDate.setDate(endDate.getDate() + days - 1);
+
+  const activities = ITINERARIES[dest] || ITINERARIES.Goa;
+  const itinerary = Array.from({length:days}, (_,i) => `Day ${i+1}: ${activities[i] || `Day ${i+1} exploration`}`);
+
+  const trip = {
+    id: nextTripId++,
+    customerName: l.name,
+    customerEmail: l.email,
+    destination: dest,
+    days,
+    startDate: start,
+    endDate: endDate.toISOString().split('T')[0],
+    budget,
+    paymentAmount: Math.round(budget * 0.9),
+    itinerary,
+    paymentStatus: 'pending',
+    createdAt: today(),
+  };
+
+  trips.push(trip);
+  const idx = leads.findIndex(x=>x.id===id);
+  leads[idx] = { ...leads[idx], status:'booked', tripId: trip.id, destination: dest };
+  save();
+  closeModal();
+  toast(`Trip created for ${l.name}! 🎉`);
+  navigate('trips', trip.id);
+}
+
+// ══════════════════════════════════════════════
+// MARK PAID
+// ══════════════════════════════════════════════
+function markPaid(id) {
+  const t = trips.find(x=>x.id===id);
+  if (!t) return;
+  t.paymentStatus = 'paid';
+  save();
+  toast(`Payment confirmed for ${t.customerName} ✓`);
+  if (detailTripId===id) renderTripDetail(id); else renderTrips();
+}
+
+// ══════════════════════════════════════════════
+// EXPORT CSV
+// ══════════════════════════════════════════════
+function exportLeads() {
+  const rows = [
+    ['Name','Email','Phone','Destination','Budget','Status','Created'].join(','),
+    ...leads.map(l=>[l.name, l.email, l.phone||'', l.destination, l.budget, l.status, l.createdAt].join(','))
+  ].join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(rows);
+  a.download = `leads_${today()}.csv`;
+  a.click();
+  toast('Leads exported as CSV.');
+}
+
+// ══════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════
+render();
+</script>
+</body>
+</html>
